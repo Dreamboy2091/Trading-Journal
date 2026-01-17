@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-user-plus"></i> Create Your Free Account</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/register">
+                    <div class="mb-3">
+                        <label class="form-label">Username *</label>
+                        <input type="text" class="form-control" name="username" required 
+                               placeholder="Choose a username">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Email *</label>
+                        <input type="email" class="form-control" name="email" required 
+                               placeholder="your@email.com">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Password *</label>
+                        <input type="password" class="form-control" name="password" required 
+                               placeholder="At least 6 characters">
+                        <div class="form-text">Password must be at least 6 characters long.</div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i> Register Free Account
+                        </button>
+                        <a href="/login" class="btn btn-outline-secondary">
+                            Already have an account? Login
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-body text-center">
+                <h6>Why Join FX Journal Pro?</h6>
+                <div class="row mt-3">
+                    <div class="col-4">
+                        <div class="text-primary"><i class="fas fa-chart-line fa-2x"></i></div>
+                        <small>Track Performance</small>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-success"><i class="fas fa-bullseye fa-2x"></i></div>
+                        <small>Improve Strategy</small>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-warning"><i class="fas fa-gift fa-2x"></i></div>
+                        <small>100% Free</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

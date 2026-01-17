@@ -1,0 +1,128 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-plus-circle"></i> Add New Trade</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/trade">
+                    <div class="row">
+                        <!-- Currency Pair -->
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Currency Pair *</label>
+                            <select class="form-select" name="pair" required>
+                                <option value="">Select Pair</option>
+                                <option value="EUR/USD">EUR/USD</option>
+                                <option value="GBP/USD">GBP/USD</option>
+                                <option value="USD/JPY">USD/JPY</option>
+                                <option value="AUD/USD">AUD/USD</option>
+                                <option value="USD/CAD">USD/CAD</option>
+                                <option value="NZD/USD">NZD/USD</option>
+                                <option value="EUR/GBP">EUR/GBP</option>
+                                <option value="GBP/JPY">GBP/JPY</option>
+                                <option value="XAU/USD">XAU/USD (Gold)</option>
+                            </select>
+                            <div class="form-text">Or type your own pair (e.g., GBP/JPY)</div>
+                        </div>
+                        
+                        <!-- Direction -->
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Direction *</label>
+                            <div class="d-flex">
+                                <div class="form-check me-4">
+                                    <input class="form-check-input" type="radio" name="direction" id="buy" value="BUY" checked>
+                                    <label class="form-check-label text-success fw-bold" for="buy">
+                                        <i class="fas fa-arrow-up"></i> BUY
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="direction" id="sell" value="SELL">
+                                    <label class="form-check-label text-danger fw-bold" for="sell">
+                                        <i class="fas fa-arrow-down"></i> SELL
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <!-- Entry Price -->
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Entry Price *</label>
+                            <input type="number" step="0.00001" class="form-control" name="entry" required 
+                                   placeholder="e.g., 1.09500">
+                        </div>
+                        
+                        <!-- Exit Price -->
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Exit Price *</label>
+                            <input type="number" step="0.00001" class="form-control" name="exit_price" required 
+                                   placeholder="e.g., 1.09800">
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <!-- Lot Size -->
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Lot Size</label>
+                            <select class="form-select" name="lot_size">
+                                <option value="1.0">Standard (1.0) - $10/pip</option>
+                                <option value="0.5" selected>Mini (0.5) - $5/pip</option>
+                                <option value="0.1">Micro (0.1) - $1/pip</option>
+                                <option value="0.01">Nano (0.01) - $0.10/pip</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Strategy -->
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Strategy (Optional)</label>
+                            <select class="form-select" name="strategy">
+                                <option value="">Select Strategy</option>
+                                <option value="Breakout">Breakout</option>
+                                <option value="Pullback">Pullback</option>
+                                <option value="Trend Following">Trend Following</option>
+                                <option value="Range Trading">Range Trading</option>
+                                <option value="Scalping">Scalping</option>
+                                <option value="News Trading">News Trading</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Notes -->
+                    <div class="mb-3">
+                        <label class="form-label">Notes (Optional)</label>
+                        <textarea class="form-control" name="notes" rows="4" 
+                                  placeholder="Why did you take this trade? What went right/wrong? Key lessons..."></textarea>
+                        <div class="form-text">This is your trading diary. Be honest for best results.</div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary me-2 px-4">
+                            <i class="fas fa-save"></i> Save Trade
+                        </button>
+                        <a href="/dashboard" class="btn btn-outline-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Help Card -->
+        <div class="card mt-3">
+            <div class="card-body">
+                <h6><i class="fas fa-lightbulb text-warning"></i> Tips for Better Journaling:</h6>
+                <ul class="mb-0">
+                    <li>Record trades immediately after closing them</li>
+                    <li>Be honest about emotions (FOMO, greed, fear)</li>
+                    <li>Note the setup/strategy that triggered the trade</li>
+                    <li>Review losing trades more than winning ones</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

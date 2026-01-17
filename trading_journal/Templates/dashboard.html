@@ -1,0 +1,148 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2 class="mb-4"><i class="fas fa-tachometer-alt"></i> Trading Dashboard</h2>
+        
+        <!-- Stats Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="card stat-card">
+                    <div class="card-body text-center">
+                        <h6 class="card-subtitle mb-2 text-muted">Total P&L</h6>
+                        <h3 class="card-title {% if stats.total_pnl_usd >= 0 %}profit{% else %}loss{% endif %}">
+                            ${{ "%.2f"|format(stats.total_pnl_usd) }}
+                        </h3>
+                        <p class="card-text">
+                            <small class="text-muted">{{ "%.1f"|format(stats.total_pips) }} pips</small>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 mb-3">
+                <div class="card stat-card">
+                    <div class="card-body text-center">
+                        <h6 class="card-subtitle mb-2 text-muted">Win Rate</h6>
+                        <h3 class="card-title">{{ "%.1f"|format(stats.win_rate) }}%</h3>
+                        <p class="card-text">
+                            <small class="text-muted">
+                                {{ stats.winning_trades }}W / {{ stats.losing_trades }}L
+                            </small>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 mb-3">
+                <div class="card stat-card">
+                    <div class="card-body text-center">
+                        <h6 class="card-subtitle mb-2 text-muted">Avg Win</h6>
+                        <h4 class="card-title profit">${{ "%.2f"|format(stats.avg_win_usd) }}</h4>
+                        <p class="card-text"><small class="text-muted">Per winning trade</small></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 mb-3">
+                <div class="card stat-card">
+                    <div class="card-body text-center">
+                        <h6 class="card-subtitle mb-2 text-muted">Avg Loss</h6>
+                        <h4 class="card-title loss">${{ "%.2f"|format(stats.avg_loss_usd) }}</h4>
+                        <p class="card-text"><small class="text-muted">Per losing trade</small></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Quick Actions</h5>
+                        <a href="/trade" class="btn btn-primary me-2">
+                            <i class="fas fa-plus-circle"></i> Add New Trade
+                        </a>
+                        <a href="/trades" class="btn btn-outline-secondary">
+                            <i class="fas fa-list"></i> View All Trades
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Trades -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-history"></i> Recent Trades</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Pair</th>
+                                <th>Direction</th>
+                                <th>Entry</th>
+                                <th>Exit</th>
+                                <th>Lot</th>
+                                <th>P&L</th>
+                                <th>Pips</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for trade in trades %}
+                            <tr>
+                                <td>{{ trade.trade_date.strftime('%Y-%m-%d') }}</td>
+                                <td><strong>{{ trade.pair }}</strong></td>
+                                <td>
+                                    <span class="badge bg-{{ 'success' if trade.direction == 'BUY' else 'danger' }}">
+                                        {{ trade.direction }}
+                                    </span>
+                                </td>
+                                <td>{{ "%.5f"|format(trade.entry) }}</td>
+                                <td>{{ "%.5f"|format(trade.exit) }}</td>
+                                <td>{{ trade.lot_size }}</td>
+                                <td class="{% if trade.profit_loss >= 0 %}profit{% else %}loss{% endif %}">
+                                    ${{ "%.2f"|format(trade.profit_loss) }}
+                                </td>
+                                <td>{{ "%.1f"|format(trade.profit_loss_pips) }}</td>
+                                <td>
+                                    {% if trade.notes %}
+                                        {{ trade.notes[:30] }}{% if trade.notes|length > 30 %}...{% endif %}
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="9" class="text-center py-4">
+                                    <div class="text-muted">
+                                        <i class="fas fa-inbox fa-3x mb-3"></i>
+                                        <p class="mb-2">No trades yet. Start tracking your trading journey!</p>
+                                        <a href="/trade" class="btn btn-primary">Add Your First Trade</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                {% if stats.total_trades > 10 %}
+                <div class="text-center mt-3">
+                    <a href="/trades" class="btn btn-outline-secondary">
+                        View All {{ stats.total_trades }} Trades
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
